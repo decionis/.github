@@ -33,6 +33,12 @@ This sends the same risky requests to a synthetic target three ways: directly, t
 
 [AgentSafe](https://github.com/decionis/agent-safe-pipeline) is the open-source runtime for Decionis Control: the gateway between your agents and the APIs they call. Decionis decides; AgentSafe makes sure only that decision runs. It runs the [Compromised Principal Test](https://github.com/decionis/agent-safe-pipeline/blob/master/docs/compromised-principal-test.md) on every pull request and holds an [OpenSSF Best Practices](https://www.bestpractices.dev/projects/14098) badge.
 
+## What's new
+
+<!-- whats-new:start -->
+- **A system of record can check the delegation a vendor's agent acted under** (AgentSafe, Dec 19, 2026): The Verifying Provider Profile checks the delegation chain behind a vendor's agent before the grant is recorded, in all five verifiers. [Read more](https://github.com/decionis/agent-safe-pipeline/discussions/564)
+<!-- whats-new:end -->
+
 ## Start here
 
 ### Control: decide before AI agents act
