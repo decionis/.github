@@ -7,7 +7,7 @@ summary: "8 changes: A release announces itself, here and on github.com/decionis
 url: "https://github.com/decionis/agent-safe-pipeline/releases/tag/v1.0.0"
 email: false
 published_at: "2026-12-19T23:37:18.078Z"
-discussion_url: null
+discussion_url: "https://github.com/orgs/decionis/discussions/13"
 email_canary: "skipped"
 email_subscribers: "skipped"
 ---
