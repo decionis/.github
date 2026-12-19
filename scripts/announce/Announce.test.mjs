@@ -34,6 +34,8 @@ const profile = (block = "Nothing yet.") =>
 const withRepo = async (run) => {
   const root = await mkdtemp(join(tmpdir(), "announce-"));
   try {
+    await mkdir(join(root, "announcements"));
+    await writeFile(join(root, "announcements", "README.md"), "# Announcements\n");
     await mkdir(join(root, "profile"));
     await writeFile(join(root, "profile", "README.md"), profile());
     return await run(root);
