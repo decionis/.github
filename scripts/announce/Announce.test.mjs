@@ -34,6 +34,8 @@ const profile = (block = "Nothing yet.") =>
 const withRepo = async (run) => {
   const root = await mkdtemp(join(tmpdir(), "announce-"));
   try {
+    await mkdir(join(root, "announcements"));
+    await writeFile(join(root, "announcements", "README.md"), "# Announcements\n");
     await mkdir(join(root, "profile"));
     await writeFile(join(root, "profile", "README.md"), profile());
     return await run(root);
@@ -203,6 +205,15 @@ describe("setState", () => {
       assert.equal(record.discussion_url, "https://github.com/decionis/.github/discussions/12");
     }));
 
+  it("records the organization Discussion URL returned by GitHub", () =>
+    withRepo(async (root) => {
+      await publish({ root, payload: payload(), now: new Date() });
+      const url = "https://github.com/orgs/decionis/discussions/12";
+      await setState({ root, id: payload().id, key: "discussion_url", value: url });
+      const saved = parseRecord(await readFile(join(root, recordPath(payload().id)), "utf8"));
+      assert.equal(saved.record.discussion_url, url);
+    }));
+
   it("refuses any other key, value or discussion host", () =>
     withRepo(async (root) => {
       await publish({ root, payload: payload(), now: new Date() });
@@ -210,6 +221,7 @@ describe("setState", () => {
         ["title", "x"],
         ["email_canary", "done"],
         ["discussion_url", "https://example.com/discussions/1"],
+        ["discussion_url", "https://github.com/orgs/another-org/discussions/12"],
       ]) {
         await assert.rejects(setState({ root, id: payload().id, key, value }), /refused/);
       }

@@ -10,7 +10,7 @@
 // and read here, so a small reader replaces a YAML parser.
 
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import process from "node:process";
 
 export const SOURCES = ["agentsafe", "decionis"];
@@ -171,6 +171,7 @@ export function sendRequest(record, audience) {
 }
 
 async function readAllRecords(root) {
+  const announcements = join(root, "announcements");
   const records = [];
   const walk = async (directory) => {
     let entries;
@@ -183,10 +184,13 @@ async function readAllRecords(root) {
     for (const entry of entries) {
       const path = join(directory, entry.name);
       if (entry.isDirectory()) await walk(path);
-      else if (entry.name.endsWith(".md")) records.push(parseRecord(await readFile(path, "utf8")).record);
+      else if (entry.isFile() && entry.name.endsWith(".md")) {
+        const id = relative(announcements, path).replaceAll(sep, "/").slice(0, -3);
+        if (ID.test(id)) records.push(parseRecord(await readFile(path, "utf8")).record);
+      }
     }
   };
-  await walk(join(root, "announcements"));
+  await walk(announcements);
   return records;
 }
 
@@ -236,7 +240,7 @@ export async function publish({ root, payload, now }) {
 export async function setState({ root, id, key, value }) {
   if (!ID.test(id)) throw new Error("bad id");
   const allowed = {
-    discussion_url: (v) => /^https:\/\/github\.com\/decionis\/\.github\/discussions\/\d+$/.test(v),
+    discussion_url: (v) => /^https:\/\/github\.com\/(?:orgs\/decionis|decionis\/\.github)\/discussions\/\d+$/.test(v),
     email_canary: (v) => EMAIL_STATES.includes(v),
     email_subscribers: (v) => EMAIL_STATES.includes(v),
   };
