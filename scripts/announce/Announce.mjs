@@ -240,7 +240,7 @@ export async function publish({ root, payload, now }) {
 export async function setState({ root, id, key, value }) {
   if (!ID.test(id)) throw new Error("bad id");
   const allowed = {
-    discussion_url: (v) => /^https:\/\/github\.com\/decionis\/\.github\/discussions\/\d+$/.test(v),
+    discussion_url: (v) => /^https:\/\/github\.com\/(?:orgs\/decionis|decionis\/\.github)\/discussions\/\d+$/.test(v),
     email_canary: (v) => EMAIL_STATES.includes(v),
     email_subscribers: (v) => EMAIL_STATES.includes(v),
   };
