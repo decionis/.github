@@ -15,6 +15,14 @@ import process from "node:process";
 
 export const SOURCES = ["agentsafe", "decionis"];
 export const PRODUCTS = { agentsafe: "AgentSafe", control: "Control", commerce: "Commerce" };
+
+const LINK_PREFIXES = ["https://decionis.com/", "https://github.com/decionis/", "https://www.npmjs.com/package/@decionis/"];
+
+function ourLink(url, parsed) {
+  if (LINK_PREFIXES.some((prefix) => url.startsWith(prefix))) return true;
+  return parsed.hostname.endsWith(".decionis.com") && /^[a-z0-9.-]+$/.test(parsed.hostname) && parsed.port === "" && parsed.username === "" && parsed.password === "";
+}
+
 export const EMAIL_STATES = ["pending", "sent", "skipped"];
 const ID = /^(agentsafe|decionis)\/(\d{4})(\d{2})(\d{2})\/([a-z0-9]{1,60})$/;
 const VERDICTS = /\b(ALLOW|ESCALATE|BLOCK)\b/;
@@ -79,6 +87,10 @@ export function validate(payload) {
   // A URL with spaces, brackets or parentheses would break the Markdown link it ends up in.
   if (!oneLine(url) || parsed?.protocol !== "https:" || /[\s()<>[\]]/.test(url)) {
     problems.push("url must be an https URL without spaces, brackets or parentheses");
+  } else if (!ourLink(url, parsed)) {
+    // The same rule as Accounts (ANNOUNCEMENT_LINK_PREFIXES), so an email is never refused there
+    // after its Discussion is already posted.
+    problems.push("url must be on decionis.com, a decionis.com subdomain, github.com/decionis/ or www.npmjs.com/package/@decionis/");
   }
   if (typeof email !== "boolean") problems.push("email must be true or false");
   if (typeof body !== "string" || body.trim().length === 0 || body.length > 20000) {

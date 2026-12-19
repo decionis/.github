@@ -60,6 +60,9 @@ describe("validate", () => {
     ["a verdict in the summary", { summary: "A BLOCK is final." }, /summary must not name a verdict/],
     ["an http url", { url: "http://decionis.com/x" }, /https URL/],
     ["a url that would break the link", { url: "https://decionis.com/a)b" }, /https URL/],
+    ["a link off Decionis", { url: "https://example.com/post" }, /decionis\.com subdomain/],
+    ["a look-alike host", { url: "https://decionis.com.example.net/x" }, /decionis\.com subdomain/],
+    ["another GitHub organization", { url: "https://github.com/decionis-fake/x" }, /decionis\.com subdomain/],
     ["a non-boolean email flag", { email: "yes" }, /email must be true or false/],
     ["an empty body", { body: "  " }, /body must be/],
     ["a body over 20,000 characters", { body: "x".repeat(20001) }, /body must be/],
@@ -72,6 +75,17 @@ describe("validate", () => {
       );
     });
   }
+
+  it("accepts the links Accounts accepts", () => {
+    for (const url of [
+      "https://decionis.com/docs",
+      "https://docs.decionis.com/control",
+      "https://github.com/decionis/agent-safe-pipeline/releases/tag/v1.0.0",
+      "https://www.npmjs.com/package/@decionis/agentsafe",
+    ]) {
+      assert.deepEqual(validate(payload({ url })), [], url);
+    }
+  });
 
   it("refuses something that is not an object", () => {
     assert.deepEqual(validate(null), ["the payload is not an object"]);

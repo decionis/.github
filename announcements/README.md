@@ -17,6 +17,10 @@ ships the feature) here as a `repository_dispatch` of type `announcement`. The w
    turned on product updates. Accounts holds the addresses and the consent; this repository never
    sees an address.
 
+A record's link must be on decionis.com, a decionis.com subdomain, `github.com/decionis/` or
+`www.npmjs.com/package/@decionis/`. That is the rule Accounts applies before it emails anyone, so the
+hub refuses any other link before it posts the Discussion.
+
 ## Setup
 
 | Where                         | What                                                                                                   |
