@@ -1,0 +1,167 @@
+# The announcement hub. AgentSafe's release and Decionis's deploy send each
+# announcement here as a repository_dispatch; this workflow records it once,
+# rewrites the "What's new" block of the organization's profile, posts it to the
+# organization's Discussions, and, when the announcement is emailed, asks
+# Decionis Accounts to send it: first to the internal canary list, then, after
+# one approval on the `announcements` environment, to every user who opted in.
+# Accounts owns the addresses, the consent and the delivery; nothing here ever
+# sees an email address.
+#
+# A dispatch can come from any holder of a token with Contents: write here, so
+# scripts/announce/Announce.mjs validates every payload again, and every text
+# from it reaches a command through a file, never the shell.
+#
+# Rerun an email stage for a recorded announcement by hand:
+#   gh workflow run announce.yml -R decionis/.github -f id=<source>/<yyyymmdd>/<slug>
+# Accounts sends each (announcement, audience) once, so a rerun sends nothing twice.
+name: Announce
+
+on:
+  repository_dispatch:
+    types: [announcement]
+  workflow_dispatch:
+    inputs:
+      id:
+        description: The id of a recorded announcement, <source>/<yyyymmdd>/<slug>
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: announce
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Record, What's new and Discussions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      discussions: write
+    outputs:
+      id: ${{ steps.record.outputs.id }}
+      email: ${{ steps.record.outputs.email }}
+      email_canary: ${{ steps.record.outputs.email_canary }}
+      email_subscribers: ${{ steps.record.outputs.email_subscribers }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Record the announcement and rewrite What's new
+        id: record
+        env:
+          EMAIL_PREFERENCES_URL: ${{ vars.EMAIL_PREFERENCES_URL }}
+        run: node scripts/announce/Announce.mjs publish
+      - name: Commit the record and the profile
+        if: steps.record.outputs.created == 'true'
+        env:
+          ID: ${{ steps.record.outputs.id }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add announcements profile/README.md
+          git commit -s -q -m "announce: $ID"
+          for _ in 1 2 3; do
+            if git push -q origin HEAD:master; then exit 0; fi
+            git pull -q --rebase origin master
+          done
+          echo "::error::Could not push the record for $ID after three attempts."
+          exit 1
+      # Posted after the record is pushed, so a rerun never posts twice for an
+      # announcement whose record says it has its discussion.
+      - name: Post to the organization's Discussions
+        if: steps.record.outputs.needs_discussion == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ID: ${{ steps.record.outputs.id }}
+        run: |
+          set -euo pipefail
+          repository="$(gh api graphql -f query='query { repository(owner: "decionis", name: ".github") { id discussionCategories(first: 25) { nodes { id name } } } }')"
+          repository_id="$(jq -r '.data.repository.id' <<< "$repository")"
+          category_id="$(jq -r '.data.repository.discussionCategories.nodes[] | select(.name == "Announcements") | .id' <<< "$repository")"
+          if [[ -z "$category_id" ]]; then
+            echo "::error::decionis/.github has no Announcements discussion category."
+            exit 1
+          fi
+          node scripts/announce/Announce.mjs discussion-request "$repository_id" "$category_id" > "$RUNNER_TEMP/discussion.json"
+          url="$(gh api graphql --input "$RUNNER_TEMP/discussion.json" --jq '.data.createDiscussion.discussion.url')"
+          node scripts/announce/Announce.mjs set "$ID" discussion_url "$url"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add announcements
+          git commit -s -q -m "announce: $ID discussion"
+          for _ in 1 2 3; do
+            if git push -q origin HEAD:master; then exit 0; fi
+            git pull -q --rebase origin master
+          done
+          echo "::error::Posted $url but could not record it; set discussion_url in the record by hand."
+          exit 1
+
+  email-canary:
+    name: Email the canary list
+    needs: publish
+    if: needs.publish.outputs.email == 'true' && needs.publish.outputs.email_canary != 'sent'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Ask Accounts to send to the canary list
+        env:
+          ACCOUNTS_API_URL: ${{ vars.ACCOUNTS_API_URL }}
+          ACCOUNTS_ANNOUNCEMENT_TOKEN: ${{ secrets.ACCOUNTS_ANNOUNCEMENT_TOKEN }}
+          ID: ${{ needs.publish.outputs.id }}
+          AUDIENCE: canary
+        run: bash scripts/announce/Send.sh
+      - name: Record the canary send
+        env:
+          ID: ${{ needs.publish.outputs.id }}
+        run: bash scripts/announce/Record.sh email_canary sent
+
+  email-subscribers:
+    name: Email everyone who opted in
+    needs: [publish, email-canary]
+    if: >-
+      always() &&
+      needs.publish.outputs.email == 'true' &&
+      needs.publish.outputs.email_subscribers != 'sent' &&
+      (needs.email-canary.result == 'success' ||
+       (needs.email-canary.result == 'skipped' && needs.publish.outputs.email_canary == 'sent'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # The approval: the environment names its required reviewer, and this job
+    # waits for them after the canary email has been checked.
+    environment: announcements
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Ask Accounts to send to everyone who opted in
+        env:
+          ACCOUNTS_API_URL: ${{ vars.ACCOUNTS_API_URL }}
+          ACCOUNTS_ANNOUNCEMENT_TOKEN: ${{ secrets.ACCOUNTS_ANNOUNCEMENT_TOKEN }}
+          ID: ${{ needs.publish.outputs.id }}
+          AUDIENCE: subscribers
+        run: bash scripts/announce/Send.sh
+      - name: Record the subscriber send
+        env:
+          ID: ${{ needs.publish.outputs.id }}
+        run: bash scripts/announce/Record.sh email_subscribers sent
