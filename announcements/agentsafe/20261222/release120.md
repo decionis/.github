@@ -7,7 +7,7 @@ summary: "0 changes, listed in the release notes."
 url: "https://github.com/decionis/agent-safe-pipeline/releases/tag/v1.2.0"
 email: false
 published_at: "2026-12-22T11:04:45.572Z"
-discussion_url: null
+discussion_url: "https://github.com/orgs/decionis/discussions/15"
 email_canary: "skipped"
 email_subscribers: "skipped"
 ---
