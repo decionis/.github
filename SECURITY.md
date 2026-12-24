@@ -8,7 +8,7 @@ Decionis is the independent Execution Authority for high-stakes actions: teams r
 
 Email **[security@decionis.com](mailto:security@decionis.com)** with:
 
-- The affected repository or package (`govern`, `mcp`, `docker`, `agent-safe-pipeline`, `steward`, a `shield-*` or `presence-*` SDK, or an `@decionis/*` npm package) or hosted surface, and its version.
+- The affected repository or package (`govern`, `mcp`, `docker`, `agentsafe`, `steward`, a `shield-*` or `presence-*` SDK, or an `@decionis/*` npm package) or hosted surface, and its version.
 - Steps to reproduce, or a proof of concept.
 - Your assessment of impact (what an attacker gains).
 - Any constraints on disclosure timing you'd like us to know about.
@@ -31,7 +31,7 @@ We credit reporters in release notes and advisories unless you prefer to stay an
 
 **In scope**
 
-- All public repositories under [github.com/decionis](https://github.com/decionis), including `govern`, `mcp`, `docker`, `agent-safe-pipeline`, `steward`, and the `shield-*` and `presence-*` SDKs, plus the published `@decionis/*` npm packages.
+- All public repositories under [github.com/decionis](https://github.com/decionis), including `govern`, `mcp`, `docker`, `agentsafe`, `steward`, and the `shield-*` and `presence-*` SDKs, plus the published `@decionis/*` npm packages.
 - The hosted platform at `decionis.com` and `presence.decionis.com` — tested only against **your own workspace or the sandbox**.
 - Anything affecting **decision integrity**: signature-verification bypass, verdict tampering, replay or reuse of a single-use execution grant, or non-determinism in policy evaluation. Treat these as highest severity.
 

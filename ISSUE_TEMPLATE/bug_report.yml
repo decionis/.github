@@ -21,7 +21,7 @@ body:
         - "govern — CI/CD Action Gate"
         - "mcp — Agent Tool Control (MCP server)"
         - "docker — Agents in Docker (MCP container, Desktop extension)"
-        - "agent-safe-pipeline — Reference architecture"
+        - "agentsafe — Reference architecture"
         - "steward — Customer-ops decisioning"
         - "shield-js — Shield TypeScript SDK"
         - "shield-swift — ShieldKit for Swift"

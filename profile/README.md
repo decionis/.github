@@ -31,7 +31,7 @@ npx @decionis/agentsafe test
 
 This sends the same risky requests to a synthetic target three ways: directly, through the gateway in shadow, and through the gateway enforcing. It prints what got through each time and ends with `Verdict BOUNDARY HOLDS`. Nothing real is called.
 
-[AgentSafe](https://github.com/decionis/agent-safe-pipeline) is the open-source runtime for Decionis Control: the gateway between your agents and the APIs they call. Decionis decides; AgentSafe makes sure only that decision runs. It runs the [Compromised Principal Test](https://github.com/decionis/agent-safe-pipeline/blob/master/docs/compromised-principal-test.md) on every pull request and holds an [OpenSSF Best Practices](https://www.bestpractices.dev/projects/14098) badge.
+[AgentSafe](https://github.com/decionis/agentsafe) is the open-source runtime for Decionis Control: the gateway between your agents and the APIs they call. Decionis decides; AgentSafe makes sure only that decision runs. It runs the [Compromised Principal Test](https://github.com/decionis/agentsafe/blob/master/docs/compromised-principal-test.md) on every pull request and holds an [OpenSSF Best Practices](https://www.bestpractices.dev/projects/14098) badge.
 
 ## What's new
 
@@ -48,7 +48,7 @@ This sends the same risky requests to a synthetic target three ways: directly, t
 
 | What you want to gate | Repository | Try it | Account |
 | --- | --- | --- | --- |
-| **An agent's calls to your APIs.** The gateway holds each request, asks Decionis, and forwards an allowed one exactly once. | [`decionis/agent-safe-pipeline`](https://github.com/decionis/agent-safe-pipeline) | `npx @decionis/agentsafe test` | None to try |
+| **An agent's calls to your APIs.** The gateway holds each request, asks Decionis, and forwards an allowed one exactly once. | [`decionis/agentsafe`](https://github.com/decionis/agentsafe) | `npx @decionis/agentsafe test` | None to try |
 | **A coding agent's tools (MCP).** A policy gate between Claude Code, Codex or Copilot and their tools. | [`decionis/mcp`](https://github.com/decionis/mcp) | `claude mcp add decionis -- npx -y --package=@decionis/mcp decionis-mcp` | None to try |
 | **A CI step (Govern).** One verdict before a deploy, migration or infrastructure change runs, on GitHub Actions, GitLab CI or Jenkins; shadow or enforce. | [`decionis/govern`](https://github.com/decionis/govern) | `uses: decionis/govern@v2` | API key |
 | **Agents in Docker.** A Docker Desktop extension that shows governed agent activity, plus the containerized MCP gate (`decionis/mcp`). | [`decionis/docker`](https://github.com/decionis/docker) | `docker extension install decionis/desktop-extension:0.2.1` | None to try |
@@ -126,14 +126,14 @@ An illustrative excerpt; [download and verify a real one](https://decionis.com/d
 
 ## Community and contributing
 
-- **Ask and share**: [AgentSafe Discussions](https://github.com/decionis/agent-safe-pipeline/discussions) for questions, ideas and what you built.
+- **Ask and share**: [AgentSafe Discussions](https://github.com/decionis/agentsafe/discussions) for questions, ideas and what you built.
 - **First contribution**: [good first issues across Decionis](https://github.com/search?q=org%3Adecionis+label%3A%22good+first+issue%22+state%3Aopen&type=issues). Read the [contributing guide](https://github.com/decionis/.github/blob/master/CONTRIBUTING.md) and use the [issue templates](https://github.com/decionis/.github/tree/master/ISSUE_TEMPLATE).
 - **Security**: found a vulnerability? Do not open a public issue. See the [security policy](https://github.com/decionis/.github/blob/master/SECURITY.md) or email [security@decionis.com](mailto:security@decionis.com).
 - **Policy Exchange**: share and reuse policy templates on the [Policy Exchange](https://decionis.com/policy-exchange?utm_source=github&utm_medium=org_readme&utm_campaign=dev_discovery).
 - **Talk to us** about the hosted service or an integration: [contact](https://decionis.com/contact?utm_source=github&utm_medium=org_readme&utm_campaign=dev_discovery).
 - We follow the [Contributor Covenant Code of Conduct](https://github.com/decionis/.github/blob/master/CODE_OF_CONDUCT.md).
 
-**What is open source.** AgentSafe, Govern, the MCP gate, the SDKs, Verify, Presence, Shield's SDKs and Steward are Apache-2.0. The hosted decision service is commercial. [What is open, and why](https://github.com/decionis/agent-safe-pipeline/blob/master/OPEN-CORE.md).
+**What is open source.** AgentSafe, Govern, the MCP gate, the SDKs, Verify, Presence, Shield's SDKs and Steward are Apache-2.0. The hosted decision service is commercial. [What is open, and why](https://github.com/decionis/agentsafe/blob/master/OPEN-CORE.md).
 
 ---
 
