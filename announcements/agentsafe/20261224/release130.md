@@ -7,7 +7,7 @@ summary: "1 change: Verifying Provider Profile 0.6.1: the troubleshooting table 
 url: "https://github.com/decionis/agentsafe/releases/tag/v1.3.0"
 email: false
 published_at: "2026-12-24T13:42:42.503Z"
-discussion_url: null
+discussion_url: "https://github.com/orgs/decionis/discussions/17"
 email_canary: "skipped"
 email_subscribers: "skipped"
 ---
