@@ -22,7 +22,7 @@ const payload = (overrides = {}) => ({
   product: "agentsafe",
   title: "Policy can read XML and SOAP bodies",
   summary: "A route with xml: shows policy the fields of an XML or SOAP body.",
-  url: "https://github.com/decionis/agent-safe-pipeline/blob/master/docs/gateway/xml.md",
+  url: "https://github.com/decionis/agentsafe/blob/master/docs/gateway/xml.md",
   email: false,
   body: "From 1.0.0, a route with `xml:` shows policy the fields of a SOAP body.",
   ...overrides,
@@ -82,7 +82,7 @@ describe("validate", () => {
     for (const url of [
       "https://decionis.com/docs",
       "https://docs.decionis.com/control",
-      "https://github.com/decionis/agent-safe-pipeline/releases/tag/v1.0.0",
+      "https://github.com/decionis/agentsafe/releases/tag/v1.0.0",
       "https://www.npmjs.com/package/@decionis/agentsafe",
     ]) {
       assert.deepEqual(validate(payload({ url })), [], url);
@@ -127,7 +127,7 @@ describe("the What's new block", () => {
   it("formats a line with the product and the date from the id", () => {
     assert.equal(
       whatsNewLine(record("agentsafe/20261219/xmlbodies", "2026-12-19T10:00:00Z", "XML [bodies]")),
-      "- **XML \\[bodies\\]** (AgentSafe, Dec 19, 2026): A route with xml: shows policy the fields of an XML or SOAP body. [Read more](https://github.com/decionis/agent-safe-pipeline/blob/master/docs/gateway/xml.md)",
+      "- **XML \\[bodies\\]** (AgentSafe, Dec 19, 2026): A route with xml: shows policy the fields of an XML or SOAP body. [Read more](https://github.com/decionis/agentsafe/blob/master/docs/gateway/xml.md)",
     );
   });
 
@@ -246,7 +246,7 @@ describe("what goes out", () => {
       product: "agentsafe",
       title: "Policy can read XML and SOAP bodies",
       summary: "A route with xml: shows policy the fields of an XML or SOAP body.",
-      url: "https://github.com/decionis/agent-safe-pipeline/blob/master/docs/gateway/xml.md",
+      url: "https://github.com/decionis/agentsafe/blob/master/docs/gateway/xml.md",
     });
     assert.throws(() => sendRequest(record, "everyone"), /unknown audience/);
   });
