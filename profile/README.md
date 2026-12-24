@@ -36,11 +36,11 @@ This sends the same risky requests to a synthetic target three ways: directly, t
 ## What's new
 
 <!-- whats-new:start -->
+- **AgentSafe v1.4.0** (AgentSafe, Dec 24, 2026): 0 changes, listed in the release notes. [Read more](https://github.com/decionis/agentsafe/releases/tag/v1.4.0)
 - **AgentSafe v1.3.0** (AgentSafe, Dec 24, 2026): 1 change: Verifying Provider Profile 0.6.1: the troubleshooting table is marked informative and says more. [Read more](https://github.com/decionis/agentsafe/releases/tag/v1.3.0)
 - **AgentSafe v1.2.0** (AgentSafe, Dec 22, 2026): 0 changes, listed in the release notes. [Read more](https://github.com/decionis/agent-safe-pipeline/releases/tag/v1.2.0)
 - **AgentSafe v1.1.0** (AgentSafe, Dec 22, 2026): 0 changes, listed in the release notes. [Read more](https://github.com/decionis/agent-safe-pipeline/releases/tag/v1.1.0)
 - **AgentSafe v1.0.0** (AgentSafe, Dec 19, 2026): 8 changes: A release announces itself, here and on github.com/decionis; A release publishes the verifiers and finishes its own follow-up; A proxy overhead benchmark, a flow diagram and a recorded demo; and more. [Read more](https://github.com/decionis/agent-safe-pipeline/releases/tag/v1.0.0)
-- **A system of record can check the delegation a vendor's agent acted under** (AgentSafe, Dec 19, 2026): The Verifying Provider Profile checks the delegation chain behind a vendor's agent before the grant is recorded, in all five verifiers. [Read more](https://github.com/decionis/agent-safe-pipeline/discussions/564)
 <!-- whats-new:end -->
 
 ## Start here
