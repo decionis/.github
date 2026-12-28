@@ -7,7 +7,7 @@ summary: "0 changes, listed in the release notes."
 url: "https://github.com/decionis/agentsafe/releases/tag/v1.8.0"
 email: false
 published_at: "2026-12-28T03:25:15.017Z"
-discussion_url: null
+discussion_url: "https://github.com/orgs/decionis/discussions/22"
 email_canary: "skipped"
 email_subscribers: "skipped"
 ---
