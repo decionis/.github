@@ -2,9 +2,9 @@
 
 # Decionis
 
-**Decide whether an AI agent's action is authorized before it runs, and keep a signed record of every decision.**
+**Action authorization infrastructure for AI agents.**
 
-*Before AI acts, Decionis decides.*
+Every agent action is checked against your policy before it runs. Exceptions go to a person you name. Every decision leaves a signed record.
 
 [![Status](https://img.shields.io/badge/status-live-brightgreen)](https://decionis.com/?utm_source=github&utm_medium=org_readme&utm_campaign=dev_discovery)
 [![Docs](https://img.shields.io/badge/docs-decionis.com-blue)](https://decionis.com/docs?utm_source=github&utm_medium=org_readme&utm_campaign=dev_discovery)
