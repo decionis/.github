@@ -1,6 +1,6 @@
 # Security Policy
 
-Decionis is the independent Execution Authority for high-stakes actions: teams rely on our verdicts, single-use execution grants, and signed Decision Dossiers to gate what runs. Security reports are our highest-priority inbound, and we are grateful for them.
+Decionis is action authorization infrastructure for AI agents: teams rely on our verdicts, single-use execution grants, and signed Decision Dossiers to gate what runs. Security reports are our highest-priority inbound, and we are grateful for them.
 
 ## Reporting a vulnerability
 

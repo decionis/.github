@@ -1,6 +1,6 @@
 # Contributing to Decionis
 
-Thanks for your interest in improving Decionis — the independent Execution Authority between intent and execution. We welcome bug reports, feature proposals, policy templates, connectors, documentation, and code across all public repositories in this organization.
+Thanks for your interest in improving Decionis, the action authorization infrastructure for AI agents. We welcome bug reports, feature proposals, policy templates, connectors, documentation, and code across all public repositories in this organization.
 
 This guide covers organization-wide conventions. Individual repositories may add their own setup and test instructions in their `README.md` or a local `CONTRIBUTING.md`, which take precedence.
 
