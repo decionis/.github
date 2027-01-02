@@ -36,11 +36,11 @@ This sends the same risky requests to a synthetic target three ways: directly, t
 ## What's new
 
 <!-- whats-new:start -->
+- **AgentSafe v1.11.0** (AgentSafe, Jan 2, 2027): 0 changes, listed in the release notes. [Read more](https://github.com/decionis/agentsafe/releases/tag/v1.11.0)
 - **AgentSafe v1.10.1** (AgentSafe, Jan 1, 2027): 0 changes, listed in the release notes. [Read more](https://github.com/decionis/agentsafe/releases/tag/v1.10.1)
 - **AgentSafe v1.10.0** (AgentSafe, Jan 1, 2027): 0 changes, listed in the release notes. [Read more](https://github.com/decionis/agentsafe/releases/tag/v1.10.0)
 - **AgentSafe v1.9.0** (AgentSafe, Dec 31, 2026): 0 changes, listed in the release notes. [Read more](https://github.com/decionis/agentsafe/releases/tag/v1.9.0)
 - **AgentSafe v1.8.1** (AgentSafe, Dec 28, 2026): 0 changes, listed in the release notes. [Read more](https://github.com/decionis/agentsafe/releases/tag/v1.8.1)
-- **AgentSafe v1.8.0** (AgentSafe, Dec 28, 2026): 0 changes, listed in the release notes. [Read more](https://github.com/decionis/agentsafe/releases/tag/v1.8.0)
 <!-- whats-new:end -->
 
 ## Start here
